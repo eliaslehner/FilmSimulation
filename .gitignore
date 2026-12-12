@@ -39,9 +39,8 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# Local environment files
 .env*
-!.env.example
 
 # vercel
 .vercel
@@ -54,4 +53,3 @@ next-env.d.ts
 /.claude/
 /.codex/
 /skills-lock.json
-seo-audit.txt

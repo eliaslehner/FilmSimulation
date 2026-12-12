@@ -1,11 +1,9 @@
 import type { Metadata } from "next"
 import { PageNav } from "@/components/PageNav"
-import { siteUrl } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "About",
   description: "How to compare film looks, reuse a recipe and export a photo in filmsim.",
-  alternates: { canonical: siteUrl && `${siteUrl}/about` },
 }
 
 export default function AboutPage() {

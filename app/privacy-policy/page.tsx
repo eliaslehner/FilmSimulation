@@ -1,12 +1,9 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 import { PageNav } from "@/components/PageNav"
-import { hasOperatorDetails, siteUrl } from "@/lib/site"
 
 export const metadata: Metadata = {
   title: "Privacy",
   description: "Where filmsim keeps your photos, recipes and preferences.",
-  alternates: { canonical: siteUrl && `${siteUrl}/privacy-policy` },
 }
 
 export default function PrivacyPolicyPage() {
@@ -43,13 +40,6 @@ export default function PrivacyPolicyPage() {
             When you run filmsim locally, the browser loads the editor and its fonts from a
             server on your own computer. The editor requires no account and includes no analytics scripts.
           </p>
-          {hasOperatorDetails && (
-            <p className="mt-2">
-              On a hosted installation, the server may log requests for pages and assets,
-              including IP addresses and access times. See the{" "}
-              <Link href="/imprint" className="underline">imprint</Link> for operator details.
-            </p>
-          )}
         </section>
       </main>
     </div>
