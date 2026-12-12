@@ -1,72 +1,90 @@
-# Film Simulation
+<h1 align="center">Film Simulation</h1>
 
-**filmsim** lets you edit a few photos on your computer without installing a full photo suite or setting up a catalogue. Open a photo in your browser, compare two film looks and download an edited copy. Your photos stay on your device.
+<p align="center">
+  <strong>filmsim</strong> lets you compare film looks, fine-tune colours and export a copy in your browser.<br>
+  Your photos stay on your computer. No account or subscription required.
+</p>
 
-## Run it on your computer
+<p align="center">
+  <a href="#run-locally">Run locally</a> ·
+  <a href="#compare-film-looks">Presets</a> ·
+  <a href="#fujifilm-raf-files">Fujifilm RAF</a>
+</p>
 
-You need a browser, [Node.js](https://nodejs.org/en/download) **24.24.0 or a newer 24.x release** and npm. Check your version with `node -v`. You can skip `.env` setup. No account, email address or domain is required.
+<picture>
+  <source media="(max-width: 640px)" srcset="./assets/readme/split-small.png">
+  <img src="./assets/readme/split-dark.png" width="100%" alt="The filmsim editor in Split view. A divider separates the original colour photograph of Mount Fuji and Chūreitō Pagoda from the black-and-white Acros edit.">
+</picture>
 
-### First time
+<p align="center">
+  <em>Split view · Original on the left, Acros on the right</em>
+</p>
 
-1. On GitHub, choose **Code → Download ZIP** and extract it, or clone the repository.
-2. Open a terminal in the folder containing `package.json`. On Windows you can use Command Prompt.
-3. Install the dependencies and build the editor. The first install needs an internet connection to download the packages.
+## Run locally
+
+Use [Node.js](https://nodejs.org/en/download) **24.24.0 or a newer 24.x release** and npm. Check with `node -v`. You can skip `.env` setup. No domain or email address is required.
+
+**First time** · Clone the repository or choose **Code → Download ZIP** and extract it. Open a terminal (Command Prompt on Windows) in the folder containing `package.json`. Run these commands to download the dependencies and build the editor.
 
 ```sh
 npm ci --ignore-scripts
 npm run build
 ```
 
-### Start the editor
-
-Run this command in the project folder each time you want to edit photos.
+**Each session** · Start the editor from that same folder.
 
 ```sh
 npm start -- --hostname 127.0.0.1
 ```
 
-Open [http://127.0.0.1:3000](http://127.0.0.1:3000) in your browser. Keep the terminal open while you edit. Press **Ctrl+C** in the terminal to stop the server. After updating the project, repeat the install and build steps.
+Open [127.0.0.1:3000](http://127.0.0.1:3000) and leave the terminal open while you edit. Press **Ctrl+C** in the terminal to stop. Repeat the install and build steps after updating the project.
 
-## Edit your first photo
+## Compare film looks
 
-1. Drag a JPEG, PNG, WebP or [Fujifilm RAF](#fujifilm-raf-files) onto the editor, or click **Browse Files**.
-2. In **Library**, try **Classic Chrome** for muted colours. Choose **Compare** and change **Original** to **Acros** to see a black-and-white version alongside it. The side labelled **Edited** is the one you’ll export.
-3. Open **Create** to adjust brightness, contrast, saturation, grain, split toning or the tone curve. Use **Split** to check your changes against the original.
-4. Click **Export**, pick JPEG, PNG or WebP, then click **Download**. For example, exporting `sunset.jpg` as JPEG gives you `sunset_filmsim.jpg`. The original stays untouched.
+Start with one of eight presets. Compare the red woodwork and the shadows in the trees across these three examples.
 
-To use the same look on another photo, drop the next file onto the editor. Choose **Reset** in **Create** to start with neutral settings.
+<p align="center">
+  <img src="./assets/readme/classic-chrome.png" width="32%" alt="Classic Chrome with a muted blue sky and deep green shadows">
+  <img src="./assets/readme/kodak-gold.png" width="32%" alt="Kodak Gold 200 with a brighter sky and saturated red woodwork">
+  <img src="./assets/readme/faded-film.png" width="32%" alt="Faded Film with soft contrast and lighter shadows in the trees">
+  <br>
+  <em>Classic Chrome · Kodak Gold 200 · Faded Film</em>
+</p>
 
-## Keep a look for later
+1. Drop a JPEG, PNG, WebP or [Fujifilm RAF](#fujifilm-raf-files) onto the editor, or choose **Browse Files**.
+2. Select **Classic Chrome** in **Library**. Switch to **Compare** and change **Original** to **Kodak Gold 200**. The side labelled **Edited** is the one you’ll export.
+3. Adjust brightness, contrast, saturation, grain, split toning and the tone curve in **Create**. In **Split**, drag the divider to check the original. **Reset** returns to the neutral recipe.
+4. Choose **Export**, pick JPEG, PNG or WebP, then click **Download**. The new file gets a `_filmsim` suffix. The original stays untouched.
 
-A *recipe* is a set of adjustments you can reuse on other photos.
+## Reuse a recipe
 
-| Action | What you keep |
-| --- | --- |
-| **Create → Save** | A named recipe in this browser’s Library |
-| **Create → Export Recipe** | A JSON file with the active settings, without the photo |
-| **Library → Import** | A recipe from a JSON file, ready to use on the open photo |
+A recipe is a set of adjustments. Drop another photo onto the editor to apply the same settings. To keep them for later, enter a name in **Create** and click **Save**. Your recipe will appear in **Library**.
 
-The browser remembers your recipes, last adjustments, view mode and theme at the address you used. Opening a different browser or port gives you a separate library. Export recipes you want to keep before clearing site data. Reloading the page clears the open photo.
+**Export Recipe** downloads the settings as JSON without the photo. Use **Library → Import** to bring them into another browser.
+
+Use the same browser profile and local address to find your library again. Reloading clears the open photo but keeps your recipes and adjustments. Back up recipes before clearing site data.
 
 ## Fujifilm RAF files
 
-filmsim opens the JPEG preview inside a RAF. The camera has already applied its colour and tone settings to that preview. The editor shows its pixel dimensions and exports at that size, which can be smaller than the full photo.
+filmsim edits the JPEG preview embedded in a RAF file. That preview already includes the camera’s colour and tone settings. The dimensions above the photo show the export size, which can be smaller than the full image.
 
-For full resolution, open a full-size camera JPEG or develop the RAW file in a RAW converter first. The presets approximate film looks. They do not change the camera’s settings or develop raw sensor data.
+For full resolution, open a full-size camera JPEG or develop the RAW file in a RAW converter first. The presets approximate film looks. The editor does not develop raw sensor data.
 
-## Shortcuts
+## Keyboard shortcuts
 
 | Key | Action |
 | --- | --- |
 | `1` / `2` / `3` | Single / Split / Compare |
 | `+` / `-` | Zoom in or out |
-| `0` | Fit the photo and centre it |
+| `0` | Fit and centre the photo |
 | `←` / `→` | Move the divider when the split handle has focus |
 
 ## Development
 
-For live updates while working on the code, use `npm run dev -- --hostname 127.0.0.1` instead of starting the built app. Run `npm test` and `npm run lint` to check changes. The tests use synthetic data. You can open your own photos from anywhere on your computer and leave them outside the repository.
+Use `npm run dev -- --hostname 127.0.0.1` for live updates while editing the code. Run `npm test` and `npm run lint` to check your changes. The tests use synthetic data.
 
-## License
+## Photo credit and license
 
-All rights reserved. No license has been granted for this project.
+The screenshots show [Mount Fuji and Chūreitō Pagoda](https://commons.wikimedia.org/wiki/File:Mt_Fuji_and_Tyureito_pagoda_2.jpg) by Hrykt, available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+The project code is available under the [MIT License](./LICENSE). See [third-party notices](./THIRD_PARTY_NOTICES.md) for the UI components.
