@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an improvement to local photo editing.
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do?
+      description: Describe one editing task and where the current workflow gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What would make this easier?
+      description: Describe the smallest change that would solve the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Include any workarounds. Please keep personal photos and identifying information out of public issues.

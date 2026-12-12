@@ -1,0 +1,42 @@
+name: Bug report
+description: Report a problem opening, editing or exporting a photo.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Use a synthetic example and omit private photos, EXIF data, paths and logs that identify you. For security issues, follow SECURITY.md.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: How did you open Film Simulation?
+      options:
+        - Portable HTML file
+        - Local production server
+        - Development server
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version, browser and operating system
+      placeholder: v0.1.0, Chrome, Windows 11
+    validations:
+      required: true
+  - type: input
+    id: format
+    attributes:
+      label: File format and approximate dimensions, if relevant
+      placeholder: Fujifilm RAF with a 4416 × 2944 preview
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the preset, view and export settings if they affect the result.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
