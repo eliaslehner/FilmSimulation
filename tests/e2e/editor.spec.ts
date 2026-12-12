@@ -40,7 +40,7 @@ test.beforeEach(async ({ page }) => {
       errors.push(request.method() + " " + url.origin)
     }
   })
-  await page.goto("/")
+  await page.goto("")
   await expect(page.getByRole("button", { name: /Import Image/ })).toBeVisible()
 })
 
@@ -119,4 +119,13 @@ test("mobile controls contain keyboard focus and restore it on close", async ({ 
   await page.setViewportSize({ width: 1100, height: 780 })
   await expect(panel).toHaveCount(0)
   await expect(page.getByRole("tab", { name: "Library" })).toBeVisible()
+})
+
+test("help and privacy pages link back to the editor", async ({ page }) => {
+  for (const label of ["About", "Privacy"]) {
+    await page.getByRole("link", { name: label }).click()
+    await expect(page.getByRole("heading", { name: new RegExp("^" + label), level: 1 })).toBeVisible()
+    await page.getByRole("link", { name: "filmsim" }).click()
+    await expect(page.getByRole("button", { name: /Import Image/ })).toBeVisible()
+  }
 })

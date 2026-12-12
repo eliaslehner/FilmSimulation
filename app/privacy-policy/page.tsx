@@ -24,8 +24,9 @@ export default function PrivacyPolicyPage() {
           <h2 className="text-lg font-semibold mb-2">What your browser remembers</h2>
           <p>
             Your browser keeps recipe names and settings, the last adjustments, view mode and
-            theme in local storage. Use the same browser profile, address and port to find them
-            again. A different browser or address has its own library.
+            theme in local storage. Use the same browser profile and address to find them again.
+            If you open the portable HTML file directly, storage depends on the browser and
+            file path. Export your recipes before moving or replacing the file.
           </p>
           <p className="mt-2">
             Before clearing site data, select each recipe you want to keep and choose{" "}
@@ -37,8 +38,8 @@ export default function PrivacyPolicyPage() {
         <section>
           <h2 className="text-lg font-semibold mb-2">Local connection</h2>
           <p>
-            When you run filmsim locally, the browser loads the editor and its fonts from a
-            server on your own computer. The editor requires no account and includes no analytics scripts.
+            The browser loads the editor and its fonts from the portable file or a server
+            on your own computer. The editor requires no account and includes no analytics scripts.
           </p>
         </section>
       </main>
