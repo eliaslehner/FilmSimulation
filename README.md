@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="#run-locally">Run locally</a> ·
+  <a href="#run-locally">Get started</a> ·
   <a href="#compare-film-looks">Presets</a> ·
   <a href="#fujifilm-raf-files">Fujifilm RAF</a>
 </p>
@@ -22,7 +22,15 @@
 
 ## Run locally
 
-Use [Node.js](https://nodejs.org/en/download) **24.24.0 or a newer 24.x release** and npm. Check with `node -v`. You can skip `.env` setup. No domain or email address is required.
+### Open the portable editor
+
+Download the portable ZIP from **Releases** on the repository page, extract it and open `FilmSimulation.html` in your browser. The file includes the editor and its fonts. You can edit and export photos offline without installing Node.js.
+
+Keep the file at the same path and use the same browser profile. Some browsers limit storage for local files. Back up your favourite recipes with **Create → Export Recipe** before moving the file or updating it.
+
+### Run from source
+
+Use [Node.js](https://nodejs.org/en/download) **24.24.0 or a newer 24.x release** and npm. Check with `node -v`. No configuration files, accounts or domain names are needed.
 
 **First time** · Clone the repository or choose **Code → Download ZIP** and extract it. Open a terminal (Command Prompt on Windows) in the folder containing `package.json`. Run these commands to download the dependencies and build the editor.
 
@@ -38,6 +46,8 @@ npm start -- --hostname 127.0.0.1
 ```
 
 Open [127.0.0.1:3000](http://127.0.0.1:3000) and leave the terminal open while you edit. Press **Ctrl+C** in the terminal to stop. Repeat the install and build steps after updating the project.
+
+To build your own portable copy, run `npm run build:portable` after installing the dependencies. Open `out/FilmSimulation.html` directly.
 
 ## Compare film looks
 
@@ -62,7 +72,7 @@ A recipe is a set of adjustments. Drop another photo onto the editor to apply th
 
 **Export Recipe** downloads the settings as JSON without the photo. Use **Library → Import** to bring them into another browser.
 
-Use the same browser profile and local address to find your library again. Reloading clears the open photo but keeps your recipes and adjustments. Back up recipes before clearing site data.
+The portable editor and the local server have separate libraries. Reloading the page clears the open photo. Export recipes you want to keep before clearing site data.
 
 ## Fujifilm RAF files
 
@@ -81,10 +91,10 @@ For full resolution, open a full-size camera JPEG or develop the RAW file in a R
 
 ## Development
 
-Use `npm run dev -- --hostname 127.0.0.1` for live updates while editing the code. Run `npm test` and `npm run lint` to check your changes. The tests use synthetic data.
+Run `npm run dev -- --hostname 127.0.0.1` for live updates. The [contributing guide](./CONTRIBUTING.md) covers unit tests, type checking and Playwright tests for both builds. Please [report security issues privately](./SECURITY.md).
 
 ## Photo credit and license
 
-The screenshots show [Mount Fuji and Chūreitō Pagoda](https://commons.wikimedia.org/wiki/File:Mt_Fuji_and_Tyureito_pagoda_2.jpg) by Hrykt, available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+The screenshots and repository preview show [Mount Fuji and Chūreitō Pagoda](https://commons.wikimedia.org/wiki/File:Mt_Fuji_and_Tyureito_pagoda_2.jpg) by Hrykt, available under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 The project code is available under the [MIT License](./LICENSE). See [third-party notices](./THIRD_PARTY_NOTICES.md) for the UI components.
