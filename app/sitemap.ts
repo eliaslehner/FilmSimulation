@@ -1,10 +1,10 @@
 import type { MetadataRoute } from 'next'
 
-import { siteUrl as BASE_URL } from '@/lib/site'
+import { hasOperatorDetails, siteUrl as BASE_URL } from '@/lib/site'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (!BASE_URL) return []
-  return [
+  const pages: MetadataRoute.Sitemap = [
     {
       url: BASE_URL,
       lastModified: new Date(),
@@ -23,11 +23,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'yearly',
       priority: 0.3,
     },
-    {
+  ]
+  if (hasOperatorDetails) {
+    pages.push({
       url: `${BASE_URL}/imprint`,
       lastModified: new Date(),
       changeFrequency: 'yearly',
       priority: 0.3,
-    },
-  ]
+    })
+  }
+  return pages
 }

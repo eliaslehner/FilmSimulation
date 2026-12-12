@@ -2,7 +2,7 @@
 import Link from "next/link"
 import { useAppStore } from "@/lib/store"
 
-export function Footer() {
+export function Footer({ showImprint }: { showImprint: boolean }) {
     const { activeRecipe } = useAppStore();
 
     return (
@@ -10,7 +10,7 @@ export function Footer() {
             <nav className="flex gap-3 shrink-0">
                 <Link href="/about" className="hover:text-foreground">About</Link>
                 <Link href="/privacy-policy" className="hover:text-foreground">Privacy</Link>
-                <Link href="/imprint" className="hover:text-foreground">Imprint</Link>
+                {showImprint && <Link href="/imprint" className="hover:text-foreground">Imprint</Link>}
             </nav>
             <span className="truncate">
                 <span className="hidden sm:inline">Recipe · </span>

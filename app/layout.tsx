@@ -5,13 +5,15 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { siteUrl } from "@/lib/site";
 
+const description =
+  "Edit a photo locally in your browser, compare film looks and download a copy. No account or photo upload required.";
+
 export const metadata: Metadata = {
   title: {
     default: "filmsim",
     template: "%s | filmsim",
   },
-  description:
-    "Simulate classic film stocks like Portra 400, Kodak Gold, and Velvia directly in your browser. No uploads, no accounts - your photos stay on your device.",
+  description,
   keywords: [
     "film simulation",
     "film recipe",
@@ -25,9 +27,8 @@ export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   alternates: siteUrl ? { canonical: siteUrl } : undefined,
   openGraph: {
-    title: "filmsim - Browser-based Film Recipe Simulator",
-    description:
-      "Simulate classic film stocks directly in your browser. No uploads, no accounts.",
+    title: "filmsim | Local photo editor",
+    description,
     url: siteUrl,
     siteName: "filmsim",
     locale: "en_US",
@@ -35,9 +36,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "filmsim - Browser-based Film Recipe Simulator",
-    description:
-      "Simulate classic film stocks directly in your browser. No uploads, no accounts.",
+    title: "filmsim | Local photo editor",
+    description,
   },
   robots: {
     index: Boolean(siteUrl),
@@ -50,8 +50,7 @@ const jsonLd = {
   "@type": "WebApplication",
   name: "filmsim",
   url: siteUrl,
-  description:
-    "A free, browser-based film recipe simulator. Apply classic film stock emulations like Portra 400, Kodak Gold, Velvia, and more to your photos. No uploads, no accounts - your images never leave your device.",
+  description,
   applicationCategory: "MultimediaApplication",
   operatingSystem: "Any",
   offers: {
