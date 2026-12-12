@@ -95,7 +95,6 @@ export interface AppState {
   recipeLibrary: FilmRecipe[];
 
   viewMode: ViewMode;
-  mobileSidebarOpen: boolean;
   exportModalOpen: boolean;
 
   setImage: (image: ImageSource | null) => void;
@@ -104,7 +103,6 @@ export interface AppState {
   applyRecipe: (id: string) => void;
   deleteRecipe: (id: string) => void;
   setViewMode: (mode: ViewMode) => void;
-  setMobileSidebarOpen: (open: boolean) => void;
   setExportModalOpen: (open: boolean) => void;
   importRecipe: (recipe: unknown) => boolean;
   resetActiveRecipe: () => void;
@@ -120,7 +118,6 @@ export const useAppStore = create<AppState>()(
       recipeLibrary: [...PRESET_RECIPES],
 
       viewMode: 'single',
-      mobileSidebarOpen: false,
       exportModalOpen: false,
 
       setImage: (image) => set((state) => {
@@ -170,7 +167,6 @@ export const useAppStore = create<AppState>()(
 
       setViewMode: (mode) => { if (isViewMode(mode)) set({ viewMode: mode }); },
 
-      setMobileSidebarOpen: (open) => set({ mobileSidebarOpen: open }),
 
       setExportModalOpen: (open) => set({ exportModalOpen: open }),
 

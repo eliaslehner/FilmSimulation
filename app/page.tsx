@@ -3,7 +3,6 @@ import { Footer } from "@/components/Footer"
 import { Toaster } from "@/components/ui/sonner"
 import { ControlSidebar } from "@/components/ControlSidebar"
 import { ImageCanvas } from "@/components/ImageCanvas"
-import { MobileSidebar } from "@/components/MobileSidebar"
 import { KeyboardShortcuts } from "@/components/KeyboardShortcuts"
 
 export default function Home() {
@@ -24,7 +23,6 @@ export default function Home() {
         </div>
       </main>
       <Footer />
-      <MobileSidebar />
       <KeyboardShortcuts />
       <Toaster position="bottom-right" />
     </div>

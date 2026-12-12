@@ -186,6 +186,7 @@ export function ControlSidebar() {
                     <div className="pt-4 border-t space-y-3 shrink-0">
                         <div className="flex items-center gap-2">
                             <Input
+                                aria-label="Recipe Name"
                                 placeholder="Recipe Name"
                                 value={recipeNameInput}
                                 onChange={(e) => setRecipeNameDraft({ recipeId: activeRecipe.id, name: e.target.value })}

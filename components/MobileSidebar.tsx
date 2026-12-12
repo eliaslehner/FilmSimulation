@@ -1,49 +1,52 @@
 "use client"
-import * as React from "react"
-import { useAppStore } from "@/lib/store"
-import { ControlSidebar } from "./ControlSidebar"
-import { X } from "lucide-react"
+
+import { useEffect, useState } from "react"
+import { Menu, X } from "lucide-react"
+import { Dialog } from "radix-ui"
 import { Button } from "@/components/ui/button"
+import { ControlSidebar } from "./ControlSidebar"
 
 export function MobileSidebar() {
-    const { mobileSidebarOpen, setMobileSidebarOpen } = useAppStore()
-    const closeRef = React.useRef<HTMLButtonElement>(null);
+    const [open, setOpen] = useState(false)
 
-    React.useEffect(() => {
-        if (!mobileSidebarOpen) return;
-        const timer = setTimeout(() => closeRef.current?.focus(), 200);
-        const onKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') setMobileSidebarOpen(false);
-        };
-        document.addEventListener('keydown', onKeyDown);
-        return () => {
-            clearTimeout(timer);
-            document.removeEventListener('keydown', onKeyDown);
-        };
-    }, [mobileSidebarOpen, setMobileSidebarOpen]);
-
-    if (!mobileSidebarOpen) return null
+    useEffect(() => {
+        if (!open) return
+        const desktop = window.matchMedia("(min-width: 48rem)")
+        const handleChange = () => {
+            if (desktop.matches) setOpen(false)
+        }
+        desktop.addEventListener("change", handleChange)
+        return () => desktop.removeEventListener("change", handleChange)
+    }, [open])
 
     return (
-        <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Controls panel">
-            <div
-                className="absolute inset-0 bg-black/50 animate-in fade-in duration-200"
-                onClick={() => setMobileSidebarOpen(false)}
-            />
-            <div className="absolute right-0 top-0 bottom-0 w-[320px] max-w-[85vw] bg-background border-l shadow-xl flex flex-col animate-in slide-in-from-right duration-200">
-                <div className="flex items-center justify-between px-4 py-3 border-b shrink-0">
-                    <span className="font-semibold">Controls</span>
-                    <Button ref={closeRef} variant="ghost" size="icon" onClick={() => setMobileSidebarOpen(false)}>
-                        <X className="h-4 w-4" />
-                        <span className="sr-only">Close</span>
-                    </Button>
-                </div>
-                <div className="flex-1 overflow-hidden">
-                    <div className="p-4 flex flex-col h-full overflow-hidden">
+        <Dialog.Root open={open} onOpenChange={setOpen}>
+            <Dialog.Trigger asChild>
+                <Button variant="ghost" size="icon" className="md:hidden">
+                    <Menu className="h-5 w-5" />
+                    <span className="sr-only">Open controls</span>
+                </Button>
+            </Dialog.Trigger>
+            <Dialog.Portal>
+                <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50 motion-safe:animate-in motion-safe:fade-in-0" />
+                <Dialog.Content
+                    aria-describedby={undefined}
+                    className="fixed inset-y-0 right-0 z-50 flex w-[320px] max-w-[85vw] flex-col border-l bg-background shadow-xl motion-safe:animate-in motion-safe:slide-in-from-right motion-safe:duration-200"
+                >
+                    <div className="flex items-center justify-between border-b px-4 py-3">
+                        <Dialog.Title className="text-sm font-semibold">Controls</Dialog.Title>
+                        <Dialog.Close asChild>
+                            <Button variant="ghost" size="icon">
+                                <X className="h-4 w-4" />
+                                <span className="sr-only">Close</span>
+                            </Button>
+                        </Dialog.Close>
+                    </div>
+                    <div className="min-h-0 flex-1 overflow-hidden p-4">
                         <ControlSidebar />
                     </div>
-                </div>
-            </div>
-        </div>
+                </Dialog.Content>
+            </Dialog.Portal>
+        </Dialog.Root>
     )
 }
